@@ -81,7 +81,7 @@ test(".max() validation", () => {
 });
 
 test(".int() validation", () => {
-  const schema = z.number().int();
+  const schema = z.int();
   expect(schema.parse(4)).toEqual(4);
   expect(() => schema.parse(3.14)).toThrow();
 });
@@ -167,8 +167,8 @@ test(".step() validation", () => {
   expect(() => schemaSixPointFour.parse(6.41)).toThrow();
 });
 
-test(".finite() validation", () => {
-  const schema = z.number().finite();
+test(".number() is finite validation", () => {
+  const schema = z.number();
   expect(schema.parse(123)).toEqual(123);
   expect(schema.safeParse(Number.POSITIVE_INFINITY)).toMatchInlineSnapshot(`
     {
@@ -200,8 +200,8 @@ test(".finite() validation", () => {
   `);
 });
 
-test(".safe() validation", () => {
-  const schema = z.number().safe();
+test(".int() safe range validation", () => {
+  const schema = z.int();
   expect(schema.parse(Number.MIN_SAFE_INTEGER)).toEqual(Number.MIN_SAFE_INTEGER);
   expect(schema.parse(Number.MAX_SAFE_INTEGER)).toEqual(Number.MAX_SAFE_INTEGER);
   expect(() => schema.parse(Number.MIN_SAFE_INTEGER - 1)).toThrow();
@@ -215,16 +215,16 @@ test("min value getters", () => {
   expect(z.number().max(5).minValue).toBeNull;
   expect(z.number().negative().minValue).toBeNull;
   expect(z.number().nonpositive().minValue).toBeNull;
-  expect(z.number().int().minValue).toBeNull;
+  expect(z.int().minValue).toBeNull;
   expect(z.number().multipleOf(5).minValue).toBeNull;
-  expect(z.number().finite().minValue).toBeNull;
+  expect(z.number().minValue).toBeNull;
   expect(z.number().gt(5).minValue).toEqual(5);
   expect(z.number().gte(5).minValue).toEqual(5);
   expect(z.number().min(5).minValue).toEqual(5);
   expect(z.number().min(5).min(10).minValue).toEqual(10);
   expect(z.number().positive().minValue).toEqual(0);
   expect(z.number().nonnegative().minValue).toEqual(0);
-  expect(z.number().safe().minValue).toEqual(Number.MIN_SAFE_INTEGER);
+  expect(z.int().minValue).toEqual(Number.MIN_SAFE_INTEGER);
 });
 
 test("max value getters", () => {
@@ -234,16 +234,16 @@ test("max value getters", () => {
   expect(z.number().min(5).maxValue).toBeNull;
   expect(z.number().positive().maxValue).toBeNull;
   expect(z.number().nonnegative().maxValue).toBeNull;
-  expect(z.number().int().minValue).toBeNull;
+  expect(z.int().minValue).toBeNull;
   expect(z.number().multipleOf(5).minValue).toBeNull;
-  expect(z.number().finite().minValue).toBeNull;
+  expect(z.number().minValue).toBeNull;
   expect(z.number().lt(5).maxValue).toEqual(5);
   expect(z.number().lte(5).maxValue).toEqual(5);
   expect(z.number().max(5).maxValue).toEqual(5);
   expect(z.number().max(5).max(1).maxValue).toEqual(1);
   expect(z.number().negative().maxValue).toEqual(0);
   expect(z.number().nonpositive().maxValue).toEqual(0);
-  expect(z.number().safe().maxValue).toEqual(Number.MAX_SAFE_INTEGER);
+  expect(z.int().maxValue).toEqual(Number.MAX_SAFE_INTEGER);
 });
 
 test("int getter", () => {

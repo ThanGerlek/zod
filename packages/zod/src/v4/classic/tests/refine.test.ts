@@ -55,7 +55,7 @@ describe("refinement with custom error messages", () => {
   test("should use custom error message when validation fails", () => {
     const validationSchema = z
       .object({
-        email: z.string().email(),
+        email: z.email(),
         password: z.string(),
         confirmPassword: z.string(),
       })
@@ -78,7 +78,7 @@ describe("async refinements", () => {
   test("should support async refinement functions", async () => {
     const validationSchema = z
       .object({
-        email: z.string().email(),
+        email: z.email(),
         password: z.string(),
         confirmPassword: z.string(),
       })

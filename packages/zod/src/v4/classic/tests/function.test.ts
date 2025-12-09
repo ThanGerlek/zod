@@ -203,7 +203,7 @@ test("array inputs", () => {
     input: [
       z.object({
         name: z.string(),
-        age: z.number().int(),
+        age: z.int(),
       }),
     ],
     output: z.string(),
@@ -217,7 +217,7 @@ test("array inputs", () => {
     input: [
       z.object({
         name: z.string(),
-        age: z.number().int(),
+        age: z.int(),
       }),
     ],
   });

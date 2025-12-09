@@ -18,7 +18,7 @@ const anotherUndefined = z.templateLiteral(["", z.undefined()]);
 const anyString = z.templateLiteral(["", z.string()]);
 const lazyString = z.templateLiteral(["", z.lazy(() => z.string())]);
 const anyNumber = z.templateLiteral(["", z.number()]);
-const anyInt = z.templateLiteral(["", z.number().int()]);
+const anyInt = z.templateLiteral(["", z.int()]);
 // const anyFiniteNumber = z.templateLiteral(["", z.number().finite()]);
 // const anyNegativeNumber = z.templateLiteral(["", z.number().negative()]);
 // const anyPositiveNumber = z.templateLiteral(["", z.number().positive()]);
@@ -60,7 +60,7 @@ const url = z.templateLiteral(["https://", z.string().regex(/\w+/), ".", z.enum(
 
 const measurement = z.templateLiteral([
   "",
-  z.number().finite(),
+  z.number(),
   z.enum(["px", "em", "rem", "vh", "vw", "vmin", "vmax"]).optional(),
 ]);
 
@@ -77,7 +77,7 @@ const connectionString = z.templateLiteral([
     .optional(),
   z.string().regex(/\w+/).describe("host"),
   ":",
-  z.number().finite().int().positive().describe("port"),
+  z.int().positive().describe("port"),
   z
     .templateLiteral([
       "/",
