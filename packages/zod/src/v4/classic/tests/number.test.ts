@@ -247,9 +247,8 @@ test("max value getters", () => {
 });
 
 test("int getter", () => {
-  expect(z.number().isInt).toEqual(false);
-  expect(z.number().int().isInt).toEqual(true);
-  expect(z.number().safe().isInt).toEqual(true);
+  expect(z.number().isInt).toEqual(false); // TODO
+  expect(z.int().isInt).toEqual(true);
   expect(z.number().multipleOf(5).isInt).toEqual(true);
 });
 

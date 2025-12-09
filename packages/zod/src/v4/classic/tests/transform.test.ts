@@ -67,7 +67,7 @@ test("z.NEVER in transform", () => {
       if (!val) {
         ctx.addIssue({
           input: val,
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "bad",
         });
         return z.NEVER;
@@ -212,7 +212,7 @@ test("short circuit on dirty", () => {
   const result2 = schema.safeParse(1234);
   expect(result2.success).toEqual(false);
   if (!result2.success) {
-    expect(result2.error.issues[0].code).toEqual(z.ZodIssueCode.invalid_type);
+    expect(result2.error.issues[0].code).toEqual("invalid_type");
   }
 });
 
