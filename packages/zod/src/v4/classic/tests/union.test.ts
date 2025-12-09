@@ -16,7 +16,7 @@ test("union 2", () => {
 test("return valid over invalid", () => {
   const schema = z.union([
     z.object({
-      email: z.string().email(),
+      email: z.email(),
     }),
     z.string(),
   ]);

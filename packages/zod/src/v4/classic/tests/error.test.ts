@@ -260,7 +260,7 @@ test("custom path in custom error map", () => {
 // });
 
 test("root level formatting", () => {
-  const schema = z.string().email();
+  const schema = z.email();
   const result = schema.safeParse("asdfsdf");
   expect(result.success).toBe(false);
 

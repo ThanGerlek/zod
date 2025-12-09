@@ -35,16 +35,16 @@ const optionalString = z.templateLiteral(["", z.string().optional()]);
 const optionalNumber = z.templateLiteral(["", z.number().optional()]);
 const nullishBruh = z.templateLiteral(["", z.literal("bruh").nullish()]);
 const nullishString = z.templateLiteral(["", z.string().nullish()]);
-const cuid = z.templateLiteral(["", z.string().cuid()]);
-const cuidZZZ = z.templateLiteral(["", z.string().cuid(), "ZZZ"]);
-const cuid2 = z.templateLiteral(["", z.string().cuid2()]);
+const cuid = z.templateLiteral(["", z.cuid()]);
+const cuidZZZ = z.templateLiteral(["", z.cuid(), "ZZZ"]);
+const cuid2 = z.templateLiteral(["", z.cuid2()]);
 const datetime = z.templateLiteral(["", z.iso.datetime()]);
-const email = z.templateLiteral(["", z.string().email()]);
+const email = z.templateLiteral(["", z.email()]);
 // const ip = z.templateLiteral(["", z.string().ip()]);
-const ipv4 = z.templateLiteral(["", z.string().ipv4()]);
-const ipv6 = z.templateLiteral(["", z.string().ipv6()]);
-const ulid = z.templateLiteral(["", z.string().ulid()]);
-const uuid = z.templateLiteral(["", z.string().uuid()]);
+const ipv4 = z.templateLiteral(["", z.ipv4()]);
+const ipv6 = z.templateLiteral(["", z.ipv6()]);
+const ulid = z.templateLiteral(["", z.ulid()]);
+const uuid = z.templateLiteral(["", z.uuid()]);
 const stringAToZ = z.templateLiteral(["", z.string().regex(/^[a-z]+$/)]);
 const stringStartsWith = z.templateLiteral(["", z.string().startsWith("hello")]);
 const stringEndsWith = z.templateLiteral(["", z.string().endsWith("world")]);
@@ -273,9 +273,9 @@ test("template literal unsupported args", () => {
 
   // these constraints aren't enforced but they shouldn't throw
   z.templateLiteral([z.number().multipleOf(2)]);
-  z.templateLiteral([z.string().emoji()]);
-  z.templateLiteral([z.string().url()]);
-  z.templateLiteral([z.string().url()]);
+  z.templateLiteral([z.emoji()]);
+  z.templateLiteral([z.url()]);
+  z.templateLiteral([z.url()]);
   z.templateLiteral([z.string().trim()]);
   z.templateLiteral([z.string().includes("train")]);
   z.templateLiteral([z.string().toLowerCase()]);

@@ -284,7 +284,7 @@ describe("toJSONSchema", () => {
   });
 
   test("string formats", () => {
-    expect(z.toJSONSchema(z.string().email())).toMatchInlineSnapshot(`
+    expect(z.toJSONSchema(z.email())).toMatchInlineSnapshot(`
       {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "format": "email",
@@ -292,7 +292,7 @@ describe("toJSONSchema", () => {
         "type": "string",
       }
     `);
-    expect(z.toJSONSchema(z.string().uuid())).toMatchInlineSnapshot(`
+    expect(z.toJSONSchema(z.uuid())).toMatchInlineSnapshot(`
       {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "format": "uuid",

@@ -278,7 +278,7 @@ describe("Hebrew localization", () => {
 
   describe("invalid_format with common formats", () => {
     test("email", () => {
-      const schema = z.string().email();
+      const schema = z.email();
       const result = schema.safeParse("not-an-email");
       expect(result.success).toBe(false);
       if (!result.success) {
@@ -287,7 +287,7 @@ describe("Hebrew localization", () => {
     });
 
     test("url", () => {
-      const schema = z.string().url();
+      const schema = z.url();
       const result = schema.safeParse("not-a-url");
       expect(result.success).toBe(false);
       if (!result.success) {
@@ -296,7 +296,7 @@ describe("Hebrew localization", () => {
     });
 
     test("uuid", () => {
-      const schema = z.string().uuid();
+      const schema = z.uuid();
       const result = schema.safeParse("not-a-uuid");
       expect(result.success).toBe(false);
       if (!result.success) {

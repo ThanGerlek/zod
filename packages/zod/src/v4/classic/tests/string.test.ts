@@ -156,7 +156,7 @@ test("email validations", () => {
     `test@.com`,
     `aaaaaaaaaaaaaaalongemailthatcausesregexDoSvulnerability@test.c`,
   ];
-  const emailSchema = z.string().email();
+  const emailSchema = z.email();
 
   expect(
     validEmails.every((email) => {
@@ -185,7 +185,7 @@ test("base64 validations", () => {
   ];
 
   for (const str of validBase64Strings) {
-    expect(str + z.string().base64().safeParse(str).success).toBe(`${str}true`);
+    expect(str + z.base64().safeParse(str).success).toBe(`${str}true`);
   }
 
   const invalidBase64Strings = [
@@ -199,12 +199,12 @@ test("base64 validations", () => {
   ];
 
   for (const str of invalidBase64Strings) {
-    expect(str + z.string().base64().safeParse(str).success).toBe(`${str}false`);
+    expect(str + z.base64().safeParse(str).success).toBe(`${str}false`);
   }
 });
 
 test("base64url validations", () => {
-  const base64url = z.string().base64url();
+  const base64url = z.base64url();
 
   const validBase64URLStrings = [
     "SGVsbG8gV29ybGQ", // "Hello World"
@@ -272,13 +272,13 @@ function makeJwt(header: object, payload: object) {
 }
 
 test("jwt token", () => {
-  const jwt = z.string().jwt();
+  const jwt = z.jwt();
   expect(() => jwt.parse("invalid")).toThrow();
   expect(() => jwt.parse("invalid.invalid")).toThrow();
   expect(() => jwt.parse("invalid.invalid.invalid")).toThrow();
 
   // Valid JWTs
-  const es256jwt = z.string().jwt({ alg: "ES256" });
+  const es256jwt = z.jwt({ alg: "ES256" });
   const d1 = makeJwt({ typ: "JWT", alg: "ES256" }, {});
   jwt.parse(d1);
   es256jwt.parse(d1);
@@ -301,7 +301,7 @@ test("jwt token", () => {
 });
 
 test("url validations", () => {
-  const url = z.string().url();
+  const url = z.url();
   url.parse("http://google.com");
   url.parse("https://google.com/asdf?asdf=ljk3lk4&asdf=234#asdf");
   url.parse("https://anonymous:flabada@developer.mozilla.org/en-US/docs/Web/API/URL/password");
@@ -319,7 +319,7 @@ test("url validations", () => {
 });
 
 test("url preserves original input", () => {
-  const url = z.string().url();
+  const url = z.url();
 
   // Test the specific case from the user report
   const input = "https://example.com?key=NUXOmHqWNVTapJkJJHw8BfD155AuqhH_qju_5fNmQ4ZHV7u8";
@@ -342,7 +342,7 @@ test("url preserves original input", () => {
 });
 
 test("url trims whitespace", () => {
-  const url = z.string().url();
+  const url = z.url();
 
   // Test trimming whitespace from URLs
   expect(url.parse("  https://example.com  ")).toBe("https://example.com");
@@ -437,24 +437,24 @@ test("httpurl", () => {
 
 test("url error overrides", () => {
   try {
-    z.string().url().parse("https");
+    z.url().parse("https");
   } catch (err) {
     expect((err as z.ZodError).issues[0].message).toEqual("Invalid URL");
   }
   try {
-    z.string().url("badurl").parse("https");
+    z.url("badurl").parse("https");
   } catch (err) {
     expect((err as z.ZodError).issues[0].message).toEqual("badurl");
   }
   try {
-    z.string().url({ message: "badurl" }).parse("https");
+    z.url({ message: "badurl" }).parse("https");
   } catch (err) {
     expect((err as z.ZodError).issues[0].message).toEqual("badurl");
   }
 });
 
 test("emoji validations", () => {
-  const emoji = z.string().emoji();
+  const emoji = z.emoji();
 
   emoji.parse("👋👋👋👋");
   emoji.parse("🍺👩‍🚀🫡");
@@ -471,7 +471,7 @@ test("emoji validations", () => {
 });
 
 test("nanoid", () => {
-  const nanoid = z.string().nanoid("custom error");
+  const nanoid = z.nanoid("custom error");
   nanoid.parse("lfNZluvAxMkf7Q8C5H-QS");
   nanoid.parse("mIU_4PJWikaU8fMbmkouz");
   nanoid.parse("Hb9ZUtUa2JDm_dD-47EGv");
@@ -495,7 +495,7 @@ test("nanoid", () => {
 });
 
 test("bad nanoid", () => {
-  const nanoid = z.string().nanoid("custom error");
+  const nanoid = z.nanoid("custom error");
   nanoid.parse("ySh_984wpDUu7IQRrLXAp");
   const result = nanoid.safeParse("invalid nanoid");
   expect(result).toMatchObject({ success: false });
@@ -516,7 +516,7 @@ test("bad nanoid", () => {
 });
 
 test("good uuid", () => {
-  const uuid = z.string().uuid("custom error");
+  const uuid = z.uuid("custom error");
   const goodUuids = [
     "9491d710-3185-1e06-bea0-6a2f275345e0",
     "9491d710-3185-2e06-bea0-6a2f275345e0",
@@ -537,7 +537,7 @@ test("good uuid", () => {
 });
 
 test(`bad uuid`, () => {
-  const uuid = z.string().uuid("custom error");
+  const uuid = z.uuid("custom error");
   for (const badUuid of [
     "9491d710-3185-0e06-bea0-6a2f275345e0",
     "9491d710-3185-5e06-0ea0-6a2f275345e0",
@@ -554,7 +554,7 @@ test(`bad uuid`, () => {
 });
 
 test("good guid", () => {
-  const guid = z.string().guid("custom error");
+  const guid = z.guid("custom error");
   for (const goodGuid of [
     "9491d710-3185-4e06-bea0-6a2f275345e0",
     "d89e7b01-7598-ed11-9d7a-0022489382fd", // new sequential id
@@ -569,7 +569,7 @@ test("good guid", () => {
 });
 
 test("bad guid", () => {
-  const guid = z.string().guid("custom error");
+  const guid = z.guid("custom error");
   for (const badGuid of ["9491d710-3185-4e06-bea0-6a2f275345e0X"]) {
     const result = guid.safeParse(badGuid);
     expect(result).toMatchObject({ success: false });
@@ -578,7 +578,7 @@ test("bad guid", () => {
 });
 
 test("cuid", () => {
-  const cuid = z.string().cuid();
+  const cuid = z.cuid();
   cuid.parse("ckopqwooh000001la8mbi2im9");
   const result = cuid.safeParse("cifjhdsfhsd-invalid-cuid");
   expect(result).toMatchObject({ success: false });
@@ -599,7 +599,7 @@ test("cuid", () => {
 });
 
 test("cuid2", () => {
-  const cuid2 = z.string().cuid2();
+  const cuid2 = z.cuid2();
   const validStrings = [
     "a", // short string
     "tz4a98xxat96iws9zmbrgj3a", // normal string
@@ -622,7 +622,7 @@ test("cuid2", () => {
 });
 
 test("ulid", () => {
-  const ulid = z.string().ulid();
+  const ulid = z.ulid();
   ulid.parse("01ARZ3NDEKTSV4RRFFQ69G5FAV");
   const result = ulid.safeParse("invalidulid");
   expect(result).toMatchObject({ success: false });
@@ -648,7 +648,7 @@ test("ulid", () => {
 });
 
 test("xid", () => {
-  const xid = z.string().xid();
+  const xid = z.xid();
   xid.parse("9m4e2mr0ui3e8a215n4g");
   const result = xid.safeParse("invalidxid");
   expect(result).toMatchObject({ success: false });
@@ -669,7 +669,7 @@ test("xid", () => {
 });
 
 test("ksuid", () => {
-  const ksuid = z.string().ksuid();
+  const ksuid = z.ksuid();
   ksuid.parse("0o0t9hkGxgFLtd3lmJ4TSTeY0Vb");
   const result = ksuid.safeParse("invalidksuid");
   expect(result).toMatchObject({ success: false });
@@ -693,7 +693,7 @@ test("regex", () => {
   z.string()
     .regex(/^moo+$/)
     .parse("mooooo");
-  expect(() => z.string().uuid().parse("purr")).toThrow();
+  expect(() => z.uuid().parse("purr")).toThrow();
 });
 
 test("regexp error message", () => {
@@ -714,7 +714,7 @@ test("regexp error message", () => {
     ]
   `);
 
-  expect(() => z.string().uuid().parse("purr")).toThrow();
+  expect(() => z.uuid().parse("purr")).toThrow();
 });
 
 test("regexp error custom message", () => {
@@ -735,7 +735,7 @@ test("regexp error custom message", () => {
     ]
   `);
 
-  expect(() => z.string().uuid().parse("purr")).toThrow();
+  expect(() => z.uuid().parse("purr")).toThrow();
 });
 
 test("regex lastIndex reset", () => {
@@ -748,29 +748,29 @@ test("regex lastIndex reset", () => {
 });
 
 test("format", () => {
-  expect(z.string().email().format).toEqual("email");
-  expect(z.string().url().format).toEqual("url");
-  expect(z.string().jwt().format).toEqual("jwt");
-  expect(z.string().emoji().format).toEqual("emoji");
-  expect(z.string().guid().format).toEqual("guid");
-  expect(z.string().uuid().format).toEqual("uuid");
-  expect(z.string().uuidv4().format).toEqual("uuid");
-  expect(z.string().uuidv6().format).toEqual("uuid");
-  expect(z.string().uuidv7().format).toEqual("uuid");
-  expect(z.string().nanoid().format).toEqual("nanoid");
-  expect(z.string().guid().format).toEqual("guid");
-  expect(z.string().cuid().format).toEqual("cuid");
-  expect(z.string().cuid2().format).toEqual("cuid2");
-  expect(z.string().ulid().format).toEqual("ulid");
+  expect(z.email().format).toEqual("email");
+  expect(z.url().format).toEqual("url");
+  expect(z.jwt().format).toEqual("jwt");
+  expect(z.emoji().format).toEqual("emoji");
+  expect(z.guid().format).toEqual("guid");
+  expect(z.uuid().format).toEqual("uuid");
+  expect(z.uuidv4().format).toEqual("uuid");
+  expect(z.uuidv6().format).toEqual("uuid");
+  expect(z.uuidv7().format).toEqual("uuid");
+  expect(z.nanoid().format).toEqual("nanoid");
+  expect(z.guid().format).toEqual("guid");
+  expect(z.cuid().format).toEqual("cuid");
+  expect(z.cuid2().format).toEqual("cuid2");
+  expect(z.ulid().format).toEqual("ulid");
   expect(z.string().base64().format).toEqual("base64");
   // expect(z.string().jsonString().format).toEqual("json_string");
   // expect(z.string().json().format).toEqual("json_string");
-  expect(z.string().xid().format).toEqual("xid");
-  expect(z.string().ksuid().format).toEqual("ksuid");
+  expect(z.xid().format).toEqual("xid");
+  expect(z.ksuid().format).toEqual("ksuid");
   // expect(z.string().ip().format).toEqual("ip");
-  expect(z.string().ipv4().format).toEqual("ipv4");
-  expect(z.string().ipv6().format).toEqual("ipv6");
-  expect(z.string().e164().format).toEqual("e164");
+  expect(z.ipv4().format).toEqual("ipv4");
+  expect(z.ipv6().format).toEqual("ipv6");
+  expect(z.e164().format).toEqual("e164");
   expect(z.iso.datetime().format).toEqual("datetime");
   expect(z.iso.date().format).toEqual("date");
   expect(z.iso.time().format).toEqual("time");
@@ -827,7 +827,7 @@ test("lowerCase", () => {
 // });
 
 test("IPv4 validation", () => {
-  const ipv4 = z.string().ipv4();
+  const ipv4 = z.ipv4();
 
   // Valid IPv4 addresses
   expect(ipv4.safeParse("114.71.82.94").success).toBe(true);
@@ -854,7 +854,7 @@ test("IPv4 validation", () => {
 });
 
 test("IPv6 validation", () => {
-  const ipv6 = z.string().ipv6();
+  const ipv6 = z.ipv6();
 
   // Valid IPv6 addresses
   expect(ipv6.safeParse("1e5e:e6c8:daac:514b:114b:e360:d8c0:682c").success).toBe(true);
@@ -886,7 +886,7 @@ test("IPv6 validation", () => {
 });
 
 test("CIDR v4 validation", () => {
-  const cidrV4 = z.string().cidrv4();
+  const cidrV4 = z.cidrv4();
 
   // Valid CIDR v4 addresses
   expect(cidrV4.safeParse("192.168.0.0/24").success).toBe(true);
@@ -904,7 +904,7 @@ test("CIDR v4 validation", () => {
 });
 
 test("CIDR v6 validation", () => {
-  const cidrV6 = z.string().cidrv6();
+  const cidrV6 = z.cidrv6();
 
   // Valid CIDR v6 addresses
   expect(cidrV6.safeParse("2001:db8::/32").success).toBe(true);
@@ -925,7 +925,7 @@ test("CIDR v6 validation", () => {
 });
 
 test("E.164 validation", () => {
-  const e164Number = z.string().e164();
+  const e164Number = z.e164();
   expect(e164Number.safeParse("+1555555").success).toBe(true);
 
   const validE164Numbers = [
